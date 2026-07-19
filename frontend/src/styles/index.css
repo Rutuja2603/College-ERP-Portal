@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-surface-light text-navy-900 font-sans transition-colors duration-200;
+  }
+  html.dark body {
+    @apply bg-surface-dark text-navy-50;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-amber-500;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-navy-800 rounded-xl2 shadow-card border border-navy-100/60 dark:border-navy-700/60;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-700 text-white font-medium px-4 py-2.5
+           hover:bg-navy-800 active:bg-navy-900 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-transparent border border-navy-300 dark:border-navy-600
+           text-navy-700 dark:text-navy-100 font-medium px-4 py-2.5 hover:bg-navy-50 dark:hover:bg-navy-700/50
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-navy-200 dark:border-navy-600 bg-white dark:bg-navy-900
+           px-3.5 py-2.5 text-sm placeholder:text-navy-400 focus:border-navy-500 focus:ring-2
+           focus:ring-navy-500/20 outline-none transition-colors duration-150;
+  }
+  .label-text {
+    @apply block text-sm font-medium text-navy-700 dark:text-navy-200 mb-1.5;
+  }
+  .error-text {
+    @apply text-xs text-red-600 dark:text-red-400 mt-1;
+  }
+}
